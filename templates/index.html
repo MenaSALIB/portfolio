@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mena SALIB | Data Analyst Portfolio</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#0f172a',
+            glass: 'rgba(255, 255, 255, 0.05)',
+            glassBorder: 'rgba(255, 255, 255, 0.1)',
+            neonBlue: '#0ea5e9',
+            neonPurple: '#8b5cf6',
+            neonPink: '#ec4899'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0f172a;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: #e2e8f0;
+    }
+
+    /* Effet Glassmorphism */
+    .glass-card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+    
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Effet Néon Texte */
+    .text-glow {
+      text-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+    }
+
+    /* Photo de profil stylisée */
+    .profile-glow {
+      position: relative;
+    }
+    .profile-glow::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      background: linear-gradient(45deg, #0ea5e9, #8b5cf6, #ec4899);
+      border-radius: 50%; /* Cercle */
+      z-index: -1;
+      animation: spin 4s linear infinite;
+      filter: blur(10px);
+    }
+    
+    @keyframes spin {
+      0% { filter: blur(10px) hue-rotate(0deg); }
+      100% { filter: blur(10px) hue-rotate(360deg); }
+    }
+
+    /* Scrollbar personalisée */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    /* Animation de chargement */
+    .loader { border: 3px solid rgba(255,255,255,0.1); border-top: 3px solid #0ea5e9; border-radius: 50%; width: 20px; height: 20px; animation: spinLoader 1s linear infinite; display: inline-block; }
+    @keyframes spinLoader { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+  <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <div class="flex items-center">
+          <span class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-neonBlue to-neonPurple">
+            MS.Data
+          </span>
+        </div>
+        <div class="hidden md:block">
+          <div class="ml-10 flex items-baseline space-x-8">
+            <a href="#home" class="hover:text-neonBlue transition-colors px-3 py-2 rounded-md text-sm font-medium">Accueil</a>
+            <a href="#stats" class="hover:text-neonBlue transition-colors px-3 py-2 rounded-md text-sm font-medium">Statistiques</a>
+            <a href="#skills" class="hover:text-neonBlue transition-colors px-3 py-2 rounded-md text-sm font-medium">Compétences</a>
+            <a href="#projects" class="hover:text-neonBlue transition-colors px-3 py-2 rounded-md text-sm font-medium">Projets</a>
+            <a href="#contact" class="px-4 py-2 rounded-full bg-gradient-to-r from-neonBlue to-neonPurple hover:opacity-90 transition transform hover:scale-105 text-white font-bold text-sm">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home" class="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
+    <div class="absolute top-20 left-10 w-72 h-72 bg-neonBlue rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+    <div class="absolute top-20 right-10 w-72 h-72 bg-neonPurple rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 items-center z-10">
+      <div data-aos="fade-right">
+        <h2 class="text-neonBlue font-semibold tracking-wide uppercase text-sm mb-2">Portfolio BUT Science des Données</h2>
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+          Data <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonBlue to-neonPurple text-glow">Analyst</span>
+        </h1>
+        <p class="text-gray-400 text-lg mb-8 max-w-lg">
+          Je transforme des données brutes en décisions stratégiques. Spécialisé en Python, SQL et visualisation de données.
+        </p>
+        <div class="flex space-x-4">
+          <a href="#projects" class="group relative px-6 py-3 font-bold text-white rounded-lg overflow-hidden bg-gray-800 ring-1 ring-white/20 transition-all hover:ring-neonBlue">
+            <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-neonBlue to-neonPurple opacity-0 group-hover:opacity-20 transition-opacity"></span>
+            Voir mes Projets <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+          </a>
+          <a href="https://github.com" target="_blank" class="px-6 py-3 font-bold text-gray-300 rounded-lg hover:text-white transition-colors border border-gray-700 hover:border-gray-500">
+            <i class="fab fa-github mr-2"></i> GitHub
+          </a>
+        </div>
+      </div>
+      
+      <div class="flex justify-center" data-aos="fade-left">
+        <div class="profile-glow w-64 h-64 md:w-80 md:h-80 rounded-full p-1">
+            <img src="/static/preuve/ma_photo_pro.jpg" alt="[VOTRE NOM COMPLET]" class="w-full h-full object-cover rounded-full border-4 border-gray-900 bg-gray-800">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stats" class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Progression <span class="text-neonBlue">Analytique</span></h2>
+        <div class="h-1 w-20 bg-neonPurple mx-auto rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <div class="glass-card rounded-2xl p-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="flex justify-between items-center mb-6 flex-wrap gap-2">
+            <h3 class="text-xl font-semibold"><i class="fas fa-chart-bar text-neonBlue mr-2"></i>Heures par Période</h3>
+            <div class="flex bg-gray-900/50 rounded-lg p-1 space-x-1 filter-buttons overflow-x-auto">
+                <button onclick="updateBarChart('S1', this)" class="px-3 py-1 text-xs rounded-md bg-neonBlue text-white shadow-lg transition-all">S1</button>
+                <button onclick="updateBarChart('S2', this)" class="px-3 py-1 text-xs rounded-md text-gray-400 hover:text-white hover:bg-gray-700 transition-all">S2</button>
+                <button onclick="updateBarChart('S3', this)" class="px-3 py-1 text-xs rounded-md text-gray-400 hover:text-white hover:bg-gray-700 transition-all">S3</button>
+                <button onclick="updateBarChart('BUT1', this)" class="px-3 py-1 text-xs rounded-md text-gray-400 hover:text-white hover:bg-gray-700 transition-all">BUT1</button>
+            </div>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+            <h3 class="text-xl font-semibold mb-4"><i class="fas fa-tachometer-alt text-neonPurple mr-2"></i>Intensité d'Apprentissage</h3>
+            <div class="overflow-y-auto h-64 pr-2 custom-scrollbar">
+                <div id="resultat">
+                    <span class="loader"></span> Chargement...
+                </div>
+            </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="py-20 bg-gray-900/30">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Compétences & <span class="text-neonPurple">Preuves</span></h2>
+            <p class="text-gray-400">Cliquez sur le graphique pour explorer les détails.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-8">
+            <div class="flex flex-col md:flex-row items-center gap-10">
+                
+                <div class="w-full md:w-1/3" data-aos="zoom-in">
+                    <div class="relative">
+                        <canvas id="chartDoughnut"></canvas>
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <span class="text-gray-500 text-sm">Interactive</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-2/3" data-aos="fade-left">
+                    <div id="description" class="bg-gray-800/50 border-l-4 border-neonBlue p-4 rounded-r-lg mb-6 text-gray-300">
+                        Sélectionnez une compétence sur le graphique pour voir la description.
+                    </div>
+                    
+                    <div id="ac-container" class="hidden opacity-0 transition-opacity duration-500">
+                        <h4 class="text-neonPurple font-bold mb-3 border-b border-gray-700 pb-2">
+                            <i class="fas fa-folder-open mr-2"></i>Apprentissages Critiques & Preuves
+                        </h4>
+                        <div id="ac-detail" class="space-y-3 max-h-60 overflow-y-auto pr-2">
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <section id="projects" class="py-20">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12" data-aos="fade-up">
+            <div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-2">Projets <span class="text-neonPink">Réalisés</span></h2>
+                <p class="text-gray-400">Une sélection de mes travaux académiques et personnels.</p>
+            </div>
+            <div class="flex space-x-2 mt-4 md:mt-0">
+                <button class="px-4 py-2 rounded-full border border-neonBlue text-neonBlue text-sm hover:bg-neonBlue hover:text-white transition">Tout</button>
+                <button class="px-4 py-2 rounded-full border border-gray-700 text-gray-400 text-sm hover:border-gray-500 hover:text-white transition">Data Viz</button>
+                <button class="px-4 py-2 rounded-full border border-gray-700 text-gray-400 text-sm hover:border-gray-500 hover:text-white transition">Machine Learning</button>
+            </div>
+        </div>
+
+        <div id="projets-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="col-span-full text-center text-gray-500 py-10">
+                <span class="loader"></span> Chargement des projets...
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-20 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+    <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-8" data-aos="fade-up">Prêt à <span class="text-neonBlue">collaborer</span> ?</h2>
+        
+        <div class="glass-card rounded-2xl p-8 md:p-12 transform hover:scale-[1.01] transition-transform duration-300" data-aos="zoom-in">
+            <form class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="relative">
+                        <input type="text" placeholder="Nom" class="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neonBlue transition-colors">
+                    </div>
+                    <div class="relative">
+                        <input type="email" placeholder="Email" class="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neonBlue transition-colors">
+                    </div>
+                </div>
+                <textarea rows="4" placeholder="Votre message..." class="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neonBlue transition-colors"></textarea>
+                
+                <button type="button" class="w-full py-4 rounded-lg bg-gradient-to-r from-neonBlue to-neonPurple text-white font-bold tracking-wide hover:shadow-[0_0_20px_rgba(14,165,233,0.5)] transition-shadow">
+                    ENVOYER LE MESSAGE <i class="fas fa-paper-plane ml-2"></i>
+                </button>
+            </form>
+        </div>
+        
+        <div class="mt-12 flex justify-center space-x-8">
+            <a href="#" class="text-3xl text-gray-400 hover:text-white hover:text-glow transition-all"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="text-3xl text-gray-400 hover:text-white hover:text-glow transition-all"><i class="fab fa-github"></i></a>
+            <a href="mailto:mena.salib@example.com" class="text-3xl text-gray-400 hover:text-white hover:text-glow transition-all"><i class="fas fa-envelope"></i></a>
+        </div>
+    </div>
+  </section>
+
+  <footer class="py-6 text-center text-gray-600 text-sm border-t border-gray-800">
+    <p>&copy; 2025 [Votre Nom]. Portfolio BUT Science des Données.</p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+    // === CONFIGURATION CHART.JS THEME SOMBRE ===
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.1)';
+    
+    const customColors = {
+        'C1': '#ec4899', // Pink
+        'C2': '#8b5cf6', // Purple
+        'C3': '#0ea5e9', // Blue
+        'C4': '#14b8a6'  // Teal
+    };
+
+    let doughnutChart, barChart;
+    let descriptions = {};
+
+    // === FONCTIONS API ===
+
+    async function loadDoughnutData() {
+        await loadDescriptions();
+        try {
+            const res = await fetch("/api/heures");
+            const data = await res.json();
+            renderDoughnutChart(data);
+        } catch (err) { console.error(err); }
+    }
+
+    function renderDoughnutChart(data) {
+        const ctx = document.getElementById("chartDoughnut").getContext("2d");
+        const labels = data.map(d => d.id_competence);
+        const values = data.map(d => d.total_heures);
+
+        if (doughnutChart) doughnutChart.destroy();
+
+        doughnutChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: values,
+                    backgroundColor: labels.map(l => customColors[l]),
+                    borderWidth: 0,
+                    hoverOffset: 15
+                }]
+            },
+            options: {
+                cutout: '70%',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                        titleColor: '#fff',
+                        bodyColor: '#cbd5e1',
+                        padding: 12,
+                        cornerRadius: 8,
+                        callbacks: {
+                            label: function(context) {
+                                return ` ${context.label}: ${context.raw} heures`;
+                            }
+                        }
+                    }
+                },
+                onClick: (evt, elements) => {
+                    if (elements.length > 0) {
+                        const index = elements[0].index;
+                        loadACsAndRender(labels[index]);
+                    }
+                }
+            }
+        });
+    }
+
+    async function loadDescriptions() {
+        try {
+            const res = await fetch("/api/competences");
+            const data = await res.json();
+            data.forEach(d => {
+                descriptions[d.id_competence] = `
+                    <strong class="text-white text-lg block mb-2">${d.id_competence} - ${d.intitule}</strong>
+                    ${d.description}
+                `;
+            });
+        } catch (err) { console.error(err); }
+    }
+
+    async function loadACsAndRender(id) {
+        const descDiv = document.getElementById("description");
+        const acContainer = document.getElementById("ac-container");
+        const acDetailDiv = document.getElementById("ac-detail");
+
+        descDiv.innerHTML = descriptions[id] || "Info non disponible";
+        
+        // Animation d'apparition
+        acContainer.classList.remove("hidden");
+        requestAnimationFrame(() => acContainer.classList.remove("opacity-0"));
+        
+        acDetailDiv.innerHTML = `<div class="text-sm text-gray-500"><span class="loader"></span> Chargement...</div>`;
+
+        try {
+            const res = await fetch(`/api/competence/${id}/acs`);
+            const acs = await res.json();
+            
+            if (acs.length === 0) {
+                acDetailDiv.innerHTML = `<p class="text-sm text-gray-500 italic">Aucun apprentissage critique lié.</p>`;
+            } else {
+                let html = '';
+                acs.forEach(ac => {
+                    // Logique pour déterminer l'icône et le lien de la preuve
+                    let preuveHtml = '';
+                    
+                    // POUR LA DÉMO : Si l'ID contient '1', on lie vers image1, '2' vers image2, etc.
+                    // C'est juste pour la démo, en production cela dépendra uniquement du champ 'preuve' de la BDD.
+                    let link = ac.preuve; 
+                    if(!link || !link.startsWith('static/')) {
+                         // Fallback pour la démo si le lien BDD n'est pas à jour
+                         link = (ac.id_ac.includes('1')) ? '/static/preuve/image1.png' : '/static/preuve/test.pdf';
+                    }
+                    // Fin de la logique de démo
+
+                    if (link) {
+                        preuveHtml = `
+                            <a href="${link}" target="_blank" class="ml-auto flex items-center gap-1 text-xs font-bold text-neonBlue border border-neonBlue/30 px-2 py-1 rounded hover:bg-neonBlue hover:text-white transition-colors">
+                                <i class="fas fa-eye"></i> Preuve
+                            </a>
+                        `;
+                    } else {
+                         preuveHtml = `<span class="ml-auto text-xs text-gray-600 border border-gray-700 px-2 py-1 rounded">Pas de preuve</span>`;
+                    }
+
+                    html += `
+                        <div class="bg-gray-900/40 p-3 rounded border-l-2 border-gray-600 flex items-start hover:bg-gray-800 transition">
+                            <div class="text-sm text-gray-300 flex-1">
+                                <span class="font-mono text-neonPurple font-bold mr-2 text-xs">${ac.id_ac}</span>
+                                ${ac.intitule}
+                            </div>
+                            ${preuveHtml}
+                        </div>
+                    `;
+                });
+                acDetailDiv.innerHTML = html;
+            }
+        } catch (err) { console.error(err); }
+    }
+
+    // --- BAR CHART ---
+    async function loadBarChartData(periode) {
+        try {
+            const res = await fetch(`/api/heures_filtrees?periode=${periode}`);
+            const data = await res.json();
+            if(data.error) return;
+
+            const labels = data.map(d => d.id_competence);
+            const values = data.map(d => d.heures_periode);
+
+            const ctx = document.getElementById("barChart").getContext("2d");
+            
+            if (barChart) barChart.destroy();
+
+            barChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Heures',
+                        data: values,
+                        backgroundColor: labels.map(l => customColors[l]),
+                        borderRadius: 6,
+                        barThickness: 30
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { 
+                            beginAtZero: true, 
+                            grid: { color: 'rgba(255,255,255,0.05)' } 
+                        },
+                        x: { 
+                            grid: { display: false } 
+                        }
+                    }
+                }
+            });
+        } catch(e) { console.error(e); }
+    }
+
+    function updateBarChart(periode, btn) {
+        document.querySelectorAll('.filter-buttons button').forEach(b => {
+            b.className = "px-3 py-1 text-xs rounded-md text-gray-400 hover:text-white hover:bg-gray-700 transition-all";
+        });
+        btn.className = "px-3 py-1 text-xs rounded-md bg-neonBlue text-white shadow-lg transition-all transform scale-105";
+        loadBarChartData(periode);
+    }
+
+    // --- TABLEAU ---
+    async function loadTable() {
+        try {
+            const res = await fetch("/api/test");
+            const data = await res.json();
+            let html = `<table class="w-full text-left border-collapse">
+                <thead><tr class="text-gray-500 text-xs border-b border-gray-700">
+                    <th class="py-2">Compétence</th><th class="py-2">Semestre</th><th class="py-2 text-right">Moyenne (h)</th>
+                </tr></thead><tbody>`;
+            
+            data.forEach(row => {
+                const val = parseFloat(row.moyenne_heures).toFixed(1);
+                // Highlight des valeurs élevées
+                const colorClass = val > 35 ? 'text-neonPink font-bold' : 'text-gray-400';
+                
+                html += `<tr class="border-b border-gray-800 hover:bg-white/5 transition">
+                    <td class="py-2 text-sm text-gray-300">${row.competence}</td>
+                    <td class="py-2 text-sm text-gray-500">S${row.semestre}</td>
+                    <td class="py-2 text-sm text-right ${colorClass}">${val}</td>
+                </tr>`;
+            });
+            html += `</tbody></table>`;
+            document.getElementById("resultat").innerHTML = html;
+        } catch(e) { document.getElementById("resultat").innerHTML = "Erreur chargement"; }
+    }
+
+    // --- PROJETS ---
+    async function loadProjets() {
+        try {
+            const res = await fetch("/api/projets");
+            const projets = await res.json();
+            const container = document.getElementById("projets-list");
+            
+            let html = '';
+            projets.forEach((p, index) => {
+                // Délai d'animation staggered
+                const delay = index * 100;
+                
+                const tags = p.outils.map(o => 
+                    `<span class="text-xs bg-gray-800 text-neonBlue px-2 py-1 rounded border border-gray-700">${o}</span>`
+                ).join('');
+
+                html += `
+                <div class="glass-card rounded-xl overflow-hidden group hover:shadow-[0_0_30px_rgba(14,165,233,0.15)] transition-all duration-300 flex flex-col" data-aos="fade-up" data-aos-delay="${delay}">
+                    <div class="h-2 bg-gradient-to-r from-neonBlue to-neonPurple"></div>
+                    <div class="p-6 flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="text-xl font-bold text-white group-hover:text-neonBlue transition-colors">${p.nom}</h4>
+                            <span class="text-xs font-mono text-gray-500 bg-black/30 px-2 py-1 rounded">${p.duree_h}h</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed line-clamp-3">${p.description}</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            ${tags}
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-black/20 border-t border-gray-800 flex justify-between items-center">
+                        <a href="${p.github_url}" class="text-sm text-gray-400 hover:text-white transition-colors"><i class="fab fa-github mr-1"></i> Code</a>
+                        <a href="${p.rapport_url}" class="text-sm text-neonPurple hover:text-white font-bold transition-colors">Analyse <i class="fas fa-external-link-alt ml-1"></i></a>
+                    </div>
+                </div>
+                `;
+            });
+            container.innerHTML = html;
+
+        } catch(e) { console.error(e); }
+    }
+
+    // INIT
+    document.addEventListener('DOMContentLoaded', () => {
+        loadDoughnutData();
+        loadBarChartData('S1');
+        loadTable();
+        loadProjets();
+    });
+  </script>
+</body>
+</html>
