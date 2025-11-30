@@ -114,8 +114,8 @@ CREATE TABLE IF NOT EXISTS APPRENTISSAGE_CRITIQUE (
 
 -- Insertion des apprentissages critiques (Exemple, les valeurs de 'preuve' sont à adapter)
 INSERT INTO APPRENTISSAGE_CRITIQUE (id_ac, intitule, id_annee, preuve) VALUES
-('AC11.01', 'Correctement interpréter et prendre en compte le besoin du commanditaire ou du client', 'BUT1', 'preuves/AC11.01_Rapport_Projet1.pdf'),
-('AC11.02', 'Respecter les formalismes de notation', 'BUT1', 'preuves/AC11.02_Diagramme_UML.png'),
+('AC11.01', 'Correctement interpréter et prendre en compte le besoin du commanditaire ou du client', 'BUT1', 'preuves/ma_photo_pro.jpg'),
+('AC11.02', 'Respecter les formalismes de notation', 'BUT1', 'https://charly-planquette.com/assets/docs/PLANQUETTE_CHARLY_CV.pdf'),
 ('AC11.03', 'Connaître la syntaxe des langages et savoir l’utiliser', 'BUT1', 'preuves/AC11.03_Script_Python_TDB.py'),
 ('AC11.04', 'Mesurer l’importance de maîtriser la structure des données à exploiter', 'BUT1', 'preuves/AC11.04_Modèle_BDD.pdf'),
 ('AC11.05', 'Comprendre les structures algorithmiques de base et leur contexte d’usage', 'BUT1', 'preuves/AC11.05_Algorithme_Trie.txt'),
